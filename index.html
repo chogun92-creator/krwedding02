@@ -94,6 +94,13 @@
   .info-card .big-date .time{color:var(--text);}
   .info-card .venue-name{font-size:24px;text-align:center;margin-bottom:8px;font-weight:700;}
   .info-card .venue-addr{font-size:16px;color:var(--text-soft);text-align:center;line-height:1.7;margin-bottom:22px;font-weight:600;}
+  .parking{
+    margin-top:18px;padding:16px 18px;border-radius:16px;background:var(--cream-2);
+    text-align:center;line-height:1.9;
+  }
+  .parking .parking-title{font-size:16px;color:var(--pink-deep);font-weight:700;margin-bottom:6px;}
+  .parking .parking-item{font-size:16px;color:var(--text);font-weight:600;}
+  .parking .parking-note{font-size:14px;color:var(--text-soft);font-weight:600;margin-top:4px;}
   .map-buttons{display:flex;gap:10px;}
   .map-btn{
     flex:1;padding:14px 0;border-radius:14px;text-align:center;font-size:16px;
@@ -225,11 +232,17 @@
   <div class="info-card">
     <h3>어디서</h3>
     <div class="venue-name font-display">수원 마이어스</div>
-    <div class="venue-addr">경기도 수원시 권선구 경수대로 270<br>터미널동 2층~4층</div>
+    <div class="venue-addr">경기도 수원시 권선구 경수대로 270<br>터미널동 3층</div>
     <div class="map-buttons">
       <a class="map-btn kakao" href="https://map.kakao.com/link/search/수원 마이어스" target="_blank" rel="noopener">카카오지도</a>
       <a class="map-btn naver" href="https://map.naver.com/v5/search/수원 마이어스" target="_blank" rel="noopener">네이버지도</a>
       <a class="map-btn" href="https://maps.google.com/?q=수원 마이어스" target="_blank" rel="noopener">구글지도</a>
+    </div>
+    <div class="parking">
+      <div class="parking-title">주차 안내</div>
+      <div class="parking-item">터미널주차장 2시간 30분 무료</div>
+      <div class="parking-item">이마트 수원점 주차장 2시간 무료</div>
+      <div class="parking-note">(퇴장 시 카운터에서 등록)</div>
     </div>
   </div>
 </section>
