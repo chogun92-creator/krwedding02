@@ -179,6 +179,15 @@
 
   .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease;}
   .reveal.in{opacity:1;transform:translateY(0);}
+  .photo-gallery{display:grid;gap:16px;}
+  .photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+  .photo-tile{display:block;overflow:hidden;border-radius:16px;box-shadow:var(--shadow);cursor:zoom-in;}
+  .photo-tile img{display:block;width:100%;height:auto;}
+  .photo-lightbox{position:fixed;inset:0;margin:auto;width:min(94vw,960px);max-width:94vw;max-height:94dvh;padding:12px;border:0;border-radius:16px;background:#211a20;color:#fff;}
+  .photo-lightbox::backdrop{background:rgba(22,16,21,.87);}
+  .photo-lightbox img{display:block;max-width:100%;max-height:calc(90dvh - 56px);width:auto;height:auto;margin:0 auto;object-fit:contain;}
+  .photo-lightbox form{display:flex;justify-content:flex-end;margin-bottom:8px;}
+  .photo-lightbox button{min-height:44px;padding:0 16px;border:0;border-radius:10px;background:#fff;color:#211a20;font:inherit;font-weight:700;cursor:pointer;}
 </style>
 </head>
 <body>
@@ -190,7 +199,7 @@
   <svg class="balloon b3" viewBox="0 0 60 80"><ellipse cx="30" cy="30" rx="22" ry="26" fill="#D9C7F0"/><polygon points="27,55 33,55 30,62" fill="#B89FE0"/><line x1="30" y1="62" x2="30" y2="78" stroke="#BBA8D6" stroke-width="1.5"/></svg>
   <svg class="balloon b4" viewBox="0 0 60 80"><ellipse cx="30" cy="30" rx="22" ry="26" fill="#FFD3B6"/><polygon points="27,55 33,55 30,62" fill="#FFB088"/><line x1="30" y1="62" x2="30" y2="78" stroke="#D9B090" stroke-width="1.5"/></svg>
 
-  <div class="ribbon">WEDDING · 인사드립니다</div>
+  <div class="ribbon">결혼후 인사드립니다</div>
   <div class="date-small">2027 · 01 · 23 토요일</div>
   <h1 class="names font-display">조건희<span class="heart">♥</span>유가혜</h1>
   <p class="tagline">중국에서 예식을 마치고<br>한국의 소중한 분들께 인사드립니다</p>
@@ -250,12 +259,19 @@
 <!-- ===== 갤러리 ===== -->
 <section class="reveal">
   <div class="divider"><span class="line"></span><span class="dot"></span><span class="line"></span></div>
-  <div style="display:flex;flex-direction:column;gap:16px;">
-    <img src="assets/photo-1.jpg" alt="신랑 신부" style="width:100%;border-radius:20px;box-shadow:var(--shadow);">
-    <img src="assets/photo-2.jpg" alt="신랑측 가족" style="width:100%;border-radius:20px;box-shadow:var(--shadow);">
-    <img src="assets/photo-3.jpg" alt="신부측 가족" style="width:100%;border-radius:20px;box-shadow:var(--shadow);">
-    <img src="assets/photo-4.jpg" alt="친구와 함께" style="width:100%;border-radius:20px;box-shadow:var(--shadow);">
+  <div class="photo-gallery" id="photo-gallery">
+    <a class="photo-tile" href="assets/photo-wedding.jpg"><img src="assets/photo-wedding.jpg" alt="신랑 신부의 웨딩 사진" width="1279" height="1920" loading="lazy"></a>
+    <div class="photo-grid">
+      <a class="photo-tile" href="assets/photo-1.jpg"><img src="assets/photo-1.jpg" alt="신랑 신부" loading="lazy"></a>
+      <a class="photo-tile" href="assets/photo-2.jpg"><img src="assets/photo-2.jpg" alt="신랑측 가족" loading="lazy"></a>
+      <a class="photo-tile" href="assets/photo-3.jpg"><img src="assets/photo-3.jpg" alt="신부측 가족" loading="lazy"></a>
+      <a class="photo-tile" href="assets/photo-4.jpg"><img src="assets/photo-4.jpg" alt="친구와 함께" loading="lazy"></a>
+    </div>
+    <a class="photo-tile" href="assets/photo-casual.jpg"><img src="assets/photo-casual.jpg" alt="꽃밭에서 함께 찍은 사진" width="1706" height="1279" loading="lazy"></a>
   </div>
+  <dialog class="photo-lightbox" id="photo-lightbox" aria-label="사진 크게 보기">
+    <form method="dialog"><button type="submit" autofocus>닫기</button></form>
+  </dialog>
 </section>
 
 <!-- ===== RSVP ===== -->
@@ -293,7 +309,7 @@
 
 <!-- ===== 공유 ===== -->
 <section class="share-section reveal">
-  <button class="share-btn" id="shareBtn">청첩장 링크 공유하기</button>
+  <button class="share-btn" id="shareBtn">공유하기</button>
   <p class="footer">본 청첩장은 모바일 데모 버전입니다<br>두 손가락으로 확대하여 보실 수 있습니다</p>
 </section>
 
@@ -358,7 +374,7 @@
         },
         buttons: [
           {
-            title: '모바일 청첩장 보기',
+            title: '피로연 초대장 보기',
             link: {
               mobileWebUrl: url,
               webUrl: url,
@@ -373,6 +389,32 @@
     }
   });
 
+</script>
+<script>
+  (() => {
+    const gallery = document.getElementById('photo-gallery');
+    const dialog = document.getElementById('photo-lightbox');
+    if (typeof dialog.showModal !== 'function') return;
+    const image = new Image();
+    let trigger;
+    gallery.addEventListener('click', event => {
+      const tile = event.target.closest('a.photo-tile');
+      if (!tile || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      const thumb = tile.querySelector('img');
+      dialog.showModal();
+      event.preventDefault();
+      trigger = tile;
+      image.alt = thumb.alt;
+      image.src = thumb.currentSrc || thumb.src;
+      if (!image.parentNode) dialog.append(image);
+    });
+    dialog.addEventListener('click', event => {
+      if (event.target !== dialog) return;
+      const rect = dialog.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+    });
+    dialog.addEventListener('close', () => { if (trigger) trigger.focus({preventScroll:true}); });
+  })();
 </script>
 </body>
 </html>
