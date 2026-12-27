@@ -163,7 +163,11 @@
     width:100%;padding:18px;border:none;border-radius:16px;font-family:inherit;
     font-size:18px;cursor:pointer;
   }
-  .rsvp-btn.yes{background:#7FC7B3;color:#fff;}
+  .rsvp-btn.yes{position:relative;display:grid;place-items:center;min-height:58px;padding:14px 42px;border:1px solid #0C584C;background:#146B5D;color:#fff;font-size:19px;font-weight:800;text-align:center;text-decoration:none;box-shadow:0 4px 0 #0C5146,0 8px 15px rgba(20,107,93,.20);transition:background-color .15s,transform .15s,box-shadow .15s;}
+  .rsvp-btn.yes::after{content:"";position:absolute;right:18px;top:50%;width:9px;height:9px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:translateY(-50%) rotate(45deg);}
+  @media (hover:hover){.rsvp-btn.yes:hover{background:#0D584D;}}
+  .rsvp-btn.yes:active{transform:translateY(2px);box-shadow:0 2px 0 #0C5146;}
+  .rsvp-btn.yes:focus-visible{outline:3px solid #146B5D;outline-offset:4px;}
   .rsvp-btn.no{background:#E8DDE3;color:var(--text);}
   .rsvp-btn:active{transform:scale(.98);}
   .rsvp-hint{font-size:13px;color:var(--text-soft);text-align:center;margin-top:14px;line-height:1.6;}
@@ -183,6 +187,8 @@
   .photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
   .photo-tile{display:block;overflow:hidden;border-radius:16px;box-shadow:var(--shadow);cursor:zoom-in;}
   .photo-tile img{display:block;width:100%;height:auto;}
+  .photo-pair .photo-tile{aspect-ratio:4/3;}
+  .photo-pair .photo-tile img{height:100%;object-fit:cover;object-position:center;}
   .photo-lightbox{position:fixed;inset:0;margin:auto;width:min(94vw,960px);max-width:94vw;max-height:94dvh;padding:12px;border:0;border-radius:16px;background:#211a20;color:#fff;}
   .photo-lightbox::backdrop{background:rgba(22,16,21,.87);}
   .photo-lightbox img{display:block;max-width:100%;max-height:calc(90dvh - 56px);width:auto;height:auto;margin:0 auto;object-fit:contain;}
@@ -267,7 +273,10 @@
       <a class="photo-tile" href="assets/photo-3.jpg"><img src="assets/photo-3.jpg" alt="신부측 가족" loading="lazy"></a>
       <a class="photo-tile" href="assets/photo-4.jpg"><img src="assets/photo-4.jpg" alt="친구와 함께" loading="lazy"></a>
     </div>
-    <a class="photo-tile" href="assets/photo-casual.jpg"><img src="assets/photo-casual.jpg" alt="꽃밭에서 함께 찍은 사진" width="1706" height="1279" loading="lazy"></a>
+    <div class="photo-grid photo-pair">
+      <a class="photo-tile" href="assets/photo-casual.jpg"><img src="assets/photo-casual.jpg" alt="꽃밭에서 함께 찍은 사진" width="1706" height="1279" loading="lazy"></a>
+      <a class="photo-tile" href="assets/photo-casual-2.jpg"><img src="assets/photo-casual-2.jpg" alt="전통 건물 앞에서 함께 찍은 사진" width="1600" height="1066" loading="lazy"></a>
+    </div>
   </div>
   <dialog class="photo-lightbox" id="photo-lightbox" aria-label="사진 크게 보기">
     <form method="dialog"><button type="submit" autofocus>닫기</button></form>
@@ -280,7 +289,7 @@
   <div class="info-card">
     <h3>참석 여부 알려주세요</h3>
     <p style="text-align:center;font-size:15px;color:var(--text-soft);margin-bottom:20px;line-height:1.7;">아래 버튼을 누르면 간단한 폼이 열려요.<br>성함과 인원만 적고 제출하시면 됩니다.</p>
-    <a class="rsvp-btn yes" style="display:block;text-decoration:none;text-align:center;" href="https://docs.google.com/forms/d/e/1FAIpQLSdvhoeB2tvKWSl8SjPdVrAxHuOOc3SHrH7bWZAE5BYDnY0S9w/viewform?usp=publish-editor" target="_blank" rel="noopener">참석 여부 응답하기</a>
+    <a class="rsvp-btn yes" href="https://docs.google.com/forms/d/e/1FAIpQLSdvhoeB2tvKWSl8SjPdVrAxHuOOc3SHrH7bWZAE5BYDnY0S9w/viewform?usp=publish-editor" target="_blank" rel="noopener"><span>참석 여부 응답하기</span></a>
     <a class="call-link" href="tel:01063264508">궁금한 게 있으시면 전화하기</a>
   </div>
 </section>
@@ -310,7 +319,6 @@
 <!-- ===== 공유 ===== -->
 <section class="share-section reveal">
   <button class="share-btn" id="shareBtn">공유하기</button>
-  <p class="footer">본 청첩장은 모바일 데모 버전입니다<br>두 손가락으로 확대하여 보실 수 있습니다</p>
 </section>
 
 <div class="toast" id="toast">복사되었습니다</div>
