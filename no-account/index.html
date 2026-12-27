@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>조건희 · 유가혜 인사드립니다</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="조건희 · 유가혜 인사드립니다">
+<meta property="og:description" content="2027년 1월 23일 토요일 11:30, 수원 마이어스에서 작은 인사자리를 마련했습니다">
+<meta property="og:image" content="https://chogun92-creator.github.io/krwedding02/assets/og-cover-v2.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%8C%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap">
+<script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js"></script>
+<style>
+  :root{
+    --cream:#FFF9F5;
+    --cream-2:#FFEDE4;
+    --pink:#FF9FBE;
+    --pink-deep:#FF5C8A;
+    --pink-soft:#FFD0DE;
+    --mint:#6FC9AE;
+    --lavender:#B89FE8;
+    --peach:#FFB888;
+    --text:#2A1F26;
+    --text-soft:#6B5560;
+    --white:#FFFFFF;
+    --shadow:0 8px 24px rgba(255,92,138,.22);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{background:var(--cream);color:var(--text);font-family:'Gowun Dodum','Apple SD Gothic Neo','Malgun Gothic',sans-serif;line-height:1.8;font-weight:600;}
+  body{max-width:520px;margin:0 auto;overflow-x:hidden;font-size:19px;}
+  .font-display{font-family:'Jua','Gowun Dodum',sans-serif;font-weight:400;}
+
+  /* ============ HERO ============ */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    background:linear-gradient(160deg,#FFE4EC 0%,#FFF0E8 55%,#E8F6F1 100%);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:70px 28px 90px;overflow:hidden;
+  }
+  .balloon{position:absolute;width:70px;opacity:.7;animation:float 6s ease-in-out infinite;}
+  .balloon.b1{top:8%;left:8%;animation-delay:0s;}
+  .balloon.b2{top:14%;right:10%;width:56px;animation-delay:1.2s;}
+  .balloon.b3{bottom:18%;left:10%;width:50px;animation-delay:2s;}
+  .balloon.b4{bottom:24%;right:8%;width:64px;animation-delay:.6s;}
+  @keyframes float{0%,100%{transform:translateY(0) rotate(-3deg);}50%{transform:translateY(-18px) rotate(3deg);}}
+  .hero .ribbon{
+    display:inline-block;background:var(--white);color:var(--pink-deep);
+    padding:10px 26px;border-radius:999px;font-size:15px;letter-spacing:3px;
+    box-shadow:var(--shadow);margin-bottom:30px;
+  }
+  .hero .date-small{font-size:19px;color:var(--text-soft);margin-bottom:24px;letter-spacing:1px;font-weight:700;}
+  .hero .names{font-size:52px;line-height:1.4;color:var(--text);font-weight:700;}
+  .hero .names .heart{color:var(--pink-deep);margin:0 10px;display:inline-block;animation:beat 1.6s ease-in-out infinite;}
+  @keyframes beat{0%,100%{transform:scale(1);}30%{transform:scale(1.2);}}
+  .hero .tagline{margin-top:30px;font-size:17px;color:var(--text-soft);line-height:1.9;}
+  .hero .scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-size:13px;color:var(--text-soft);animation:bob 2s ease-in-out infinite;}
+  @keyframes bob{0%,100%{transform:translate(-50%,0);}50%{transform:translate(-50%,6px);}}
+
+  /* ============ 공통 섹션 ============ */
+  section{padding:60px 24px;}
+  .divider{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:32px;}
+  .divider .line{width:44px;height:1px;background:var(--pink);}
+  .divider .dot{width:7px;height:7px;border-radius:50%;background:var(--pink-deep);}
+
+  /* ============ 인사말 ============ */
+  .greeting{text-align:center;}
+  .greeting .couple-line{font-size:21px;margin-bottom:28px;font-weight:700;}
+  .greeting .couple-line .who{color:#111;font-weight:750;-webkit-text-stroke:.15px currentColor;}
+  .greeting p{font-size:20px;color:var(--text);margin-bottom:18px;line-height:1.9;font-weight:600;}
+  .greeting .parents{margin-top:32px;font-size:15px;color:var(--text-soft);line-height:2;}
+  .greeting .parents .p-name{color:var(--text);font-size:16px;}
+
+  /* ============ D-day ============ */
+  .dday{
+    background:var(--white);border-radius:24px;padding:32px 20px;text-align:center;
+    box-shadow:var(--shadow);margin:0 16px;
+  }
+  .dday .label{font-size:15px;color:var(--text-soft);letter-spacing:2px;margin-bottom:12px;}
+  .dday .num{font-size:52px;color:var(--pink-deep);line-height:1;}
+  .dday .num small{font-size:20px;color:var(--text-soft);margin-left:4px;}
+  .dday .when{margin-top:14px;font-size:16px;color:var(--text);}
+
+  /* ============ 정보 카드 ============ */
+  .info-card{
+    background:var(--white);border-radius:24px;padding:32px 24px;
+    box-shadow:var(--shadow);margin-bottom:20px;
+  }
+  .info-card h3{font-size:23px;color:var(--pink-deep);margin-bottom:18px;text-align:center;font-weight:700;}
+  .info-card .big-date{font-size:25px;text-align:center;line-height:1.7;font-weight:600;}
+  .info-card .big-date .time{color:var(--text);}
+  .info-card .venue-name{font-size:24px;text-align:center;margin-bottom:8px;font-weight:700;}
+  .info-card .venue-addr{font-size:16px;color:var(--text-soft);text-align:center;line-height:1.7;margin-bottom:22px;font-weight:600;}
+  .parking{
+    margin-top:18px;padding:16px 18px;border-radius:16px;background:var(--cream-2);
+    text-align:center;line-height:1.9;
+  }
+  .parking .parking-title{font-size:16px;color:var(--pink-deep);font-weight:700;margin-bottom:6px;}
+  .parking .parking-item{font-size:16px;color:var(--text);font-weight:600;}
+  .parking .parking-note{font-size:14px;color:var(--text-soft);font-weight:600;margin-top:4px;}
+  .map-buttons{display:flex;gap:10px;}
+  .map-btn{
+    flex:1;padding:14px 0;border-radius:14px;text-align:center;font-size:16px;
+    text-decoration:none;color:var(--text);background:var(--cream-2);transition:transform .15s;
+  }
+  .map-btn:active{transform:scale(.96);}
+  .map-btn.kakao{background:#FEE502;color:#3A1D1A;font-weight:bold;}
+  .map-btn.naver{background:#03C75A;color:#fff;font-weight:bold;}
+
+  /* ============ 갤러리 placeholder ============ */
+  .gallery-ph{
+    background:repeating-linear-gradient(45deg,var(--cream-2),var(--cream-2) 12px,#FFF 12px,#FFF 24px);
+    border-radius:24px;padding:52px 20px;text-align:center;color:var(--text-soft);font-size:16px;
+    border:2px dashed var(--pink);line-height:1.8;
+  }
+
+  /* ============ 마음 전하기 ============ */
+  .account-row{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    background:var(--cream-2);border-radius:14px;padding:16px 18px;margin-bottom:12px;
+  }
+  .account-row .label{font-size:14px;color:var(--text-soft);}
+  .account-row .value{font-size:20px;color:var(--text);font-weight:700;}
+  .copy-btn{
+    border:none;background:var(--pink);color:#fff;padding:10px 18px;border-radius:10px;
+    font-family:inherit;font-size:15px;cursor:pointer;min-width:64px;
+  }
+  .copy-btn:active{background:var(--pink-deep);}
+
+  /* ============ 공유 CTA ============ */
+  .share-section{padding:40px 24px 80px;text-align:center;}
+  .share-btn{
+    display:inline-block;width:100%;padding:18px;border:none;border-radius:999px;
+    background:linear-gradient(135deg,var(--pink-deep),#FF9EBB);color:#fff;font-family:inherit;
+    font-size:18px;cursor:pointer;box-shadow:var(--shadow);
+  }
+  .share-btn:active{transform:scale(.98);}
+  .footer{font-size:13px;color:var(--text-soft);margin-top:28px;line-height:1.8;}
+
+  /* ============ RSVP ============ */
+  .rsvp-input{
+    width:100%;padding:14px 16px;border:2px solid var(--pink-soft);border-radius:14px;
+    font-family:inherit;font-size:17px;outline:none;background:#fff;margin-bottom:16px;
+  }
+  .rsvp-input:focus{border-color:var(--pink-deep);}
+  .stepper{
+    display:flex;align-items:center;justify-content:center;gap:20px;
+    background:#fff;border:2px solid var(--pink-soft);border-radius:14px;
+    padding:12px 0;margin-bottom:16px;
+  }
+  .stepper button{
+    width:48px;height:48px;border-radius:50%;border:none;background:var(--pink-soft);
+    color:var(--pink-deep);font-size:26px;font-family:inherit;cursor:pointer;line-height:1;
+  }
+  .stepper button:active{background:var(--pink);color:#fff;}
+  .stepper .count{font-size:26px;color:var(--text);min-width:60px;text-align:center;font-family:'Jua',sans-serif;}
+  .stepper .count small{font-size:15px;color:var(--text-soft);margin-left:2px;}
+  .rsvp-buttons{display:flex;flex-direction:column;gap:12px;}
+  .rsvp-btn{
+    width:100%;padding:18px;border:none;border-radius:16px;font-family:inherit;
+    font-size:18px;cursor:pointer;
+  }
+  .rsvp-btn.yes{position:relative;display:grid;place-items:center;min-height:58px;padding:14px 42px;border:1px solid #0C584C;background:#146B5D;color:#fff;font-size:19px;font-weight:800;text-align:center;text-decoration:none;box-shadow:0 4px 0 #0C5146,0 8px 15px rgba(20,107,93,.20);transition:background-color .15s,transform .15s,box-shadow .15s;}
+  .rsvp-btn.yes::after{content:"";position:absolute;right:18px;top:50%;width:9px;height:9px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:translateY(-50%) rotate(45deg);}
+  @media (hover:hover){.rsvp-btn.yes:hover{background:#0D584D;}}
+  .rsvp-btn.yes:active{transform:translateY(2px);box-shadow:0 2px 0 #0C5146;}
+  .rsvp-btn.yes:focus-visible{outline:3px solid #146B5D;outline-offset:4px;}
+  .rsvp-btn.no{background:#E8DDE3;color:var(--text);}
+  .rsvp-btn:active{transform:scale(.98);}
+  .rsvp-hint{font-size:13px;color:var(--text-soft);text-align:center;margin-top:14px;line-height:1.6;}
+  .call-link{display:block;text-align:center;margin-top:18px;font-size:15px;color:var(--pink-deep);text-decoration:none;}
+
+  /* ============ 토스트 ============ */
+  .toast{
+    position:fixed;left:50%;bottom:80px;transform:translateX(-50%) translateY(20px);
+    background:rgba(92,74,84,.92);color:#fff;padding:12px 22px;border-radius:999px;
+    font-size:15px;opacity:0;pointer-events:none;transition:all .25s;z-index:99;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+  .photo-gallery{display:grid;gap:16px;}
+  .photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+  .photo-tile{display:block;overflow:hidden;border-radius:16px;box-shadow:var(--shadow);cursor:zoom-in;}
+  .photo-tile img{display:block;width:100%;height:auto;}
+  .photo-pair .photo-tile{aspect-ratio:4/3;}
+  .photo-pair .photo-tile img{height:100%;object-fit:cover;object-position:center;}
+  .photo-lightbox{position:fixed;inset:0;margin:auto;width:min(94vw,960px);max-width:94vw;max-height:94dvh;padding:12px;border:0;border-radius:16px;background:#211a20;color:#fff;}
+  .photo-lightbox::backdrop{background:rgba(22,16,21,.87);}
+  .photo-lightbox img{display:block;max-width:100%;max-height:calc(90dvh - 56px);width:auto;height:auto;margin:0 auto;object-fit:contain;}
+  .photo-lightbox form{display:flex;justify-content:flex-end;margin-bottom:8px;}
+  .photo-lightbox button{min-height:44px;padding:0 16px;border:0;border-radius:10px;background:#fff;color:#211a20;font:inherit;font-weight:700;cursor:pointer;}
+</style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<header class="hero">
+  <svg class="balloon b1" viewBox="0 0 60 80"><ellipse cx="30" cy="30" rx="22" ry="26" fill="#FFB3C6"/><polygon points="27,55 33,55 30,62" fill="#FF8FAB"/><line x1="30" y1="62" x2="30" y2="78" stroke="#C9A0AC" stroke-width="1.5"/></svg>
+  <svg class="balloon b2" viewBox="0 0 60 80"><ellipse cx="30" cy="30" rx="22" ry="26" fill="#B8E2D5"/><polygon points="27,55 33,55 30,62" fill="#7FC7B3"/><line x1="30" y1="62" x2="30" y2="78" stroke="#9CC9BC" stroke-width="1.5"/></svg>
+  <svg class="balloon b3" viewBox="0 0 60 80"><ellipse cx="30" cy="30" rx="22" ry="26" fill="#D9C7F0"/><polygon points="27,55 33,55 30,62" fill="#B89FE0"/><line x1="30" y1="62" x2="30" y2="78" stroke="#BBA8D6" stroke-width="1.5"/></svg>
+  <svg class="balloon b4" viewBox="0 0 60 80"><ellipse cx="30" cy="30" rx="22" ry="26" fill="#FFD3B6"/><polygon points="27,55 33,55 30,62" fill="#FFB088"/><line x1="30" y1="62" x2="30" y2="78" stroke="#D9B090" stroke-width="1.5"/></svg>
+
+  <div class="ribbon">결혼후 인사드립니다</div>
+  <div class="date-small">2027 · 01 · 23 토요일</div>
+  <h1 class="names font-display">조건희<span class="heart">♥</span>유가혜</h1>
+  <p class="tagline">중국에서 예식을 마치고<br>한국의 소중한 분들께 인사드립니다</p>
+  <div class="scroll-hint">아래로 스크롤 ↓</div>
+</header>
+
+<!-- ===== 인사말 ===== -->
+<section class="greeting reveal">
+  <div class="divider"><span class="line"></span><span class="dot"></span><span class="line"></span></div>
+  <div class="couple-line"><span class="who">조건희</span> · <span class="who">유가혜</span></div>
+  <p>두 사람은 중국에서<br>작은 예식을 올렸습니다.</p>
+  <p>그리고 한국에 계신<br>가까운 친지와 오랜 벗들을 뵙고<br>인사드릴 작은 자리를 마련했습니다.</p>
+  <p>바쁘시겠지만 오셔서<br>따뜻한 축복의 말씀 전해 주시면<br>더없이 감사하겠습니다.</p>
+  <div class="parents">
+    <p><span class="p-name">조성학 · 이향숙</span>의 아들 <span class="p-name">조건희</span></p>
+    <p><span class="p-name">유해명 · 유애화</span>의 딸 <span class="p-name">유가혜</span></p>
+  </div>
+</section>
+
+<!-- ===== D-day ===== -->
+<section class="reveal">
+  <div class="dday">
+    <div class="label">인사드리는 날까지 D-DAY</div>
+    <div class="num font-display"><span id="dday-num">--</span><small>일</small></div>
+    <div class="when">2027년 1월 23일 토요일 11:30</div>
+  </div>
+</section>
+
+<!-- ===== 시간/장소 ===== -->
+<section class="reveal">
+  <div class="info-card">
+    <h3>언제</h3>
+    <div class="big-date">
+      2027년 1월 23일 토요일<br>
+      <span class="time">오전 11:30 ~ 오후 14:00</span>
+    </div>
+  </div>
+
+  <div class="info-card">
+    <h3>어디서</h3>
+    <div class="venue-name font-display">수원 마이어스</div>
+    <div class="venue-addr">경기도 수원시 권선구 경수대로 270<br>터미널동 3층</div>
+    <div class="map-buttons">
+      <a class="map-btn kakao" href="https://map.kakao.com/link/search/수원 마이어스" target="_blank" rel="noopener">카카오지도</a>
+      <a class="map-btn naver" href="https://map.naver.com/v5/search/수원 마이어스" target="_blank" rel="noopener">네이버지도</a>
+      <a class="map-btn" href="https://maps.google.com/?q=수원 마이어스" target="_blank" rel="noopener">구글지도</a>
+    </div>
+    <div class="parking">
+      <div class="parking-title">주차 안내</div>
+      <div class="parking-item">터미널주차장 2시간 30분 무료</div>
+      <div class="parking-item">이마트 수원점 주차장 2시간 무료</div>
+      <div class="parking-note">(퇴장 시 카운터에서 등록)</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 갤러리 ===== -->
+<section class="reveal">
+  <div class="divider"><span class="line"></span><span class="dot"></span><span class="line"></span></div>
+  <div class="photo-gallery" id="photo-gallery">
+    <a class="photo-tile" href="assets/photo-wedding.jpg"><img src="assets/photo-wedding.jpg" alt="신랑 신부의 웨딩 사진" width="1279" height="1920" loading="lazy"></a>
+    <div class="photo-grid">
+      <a class="photo-tile" href="assets/photo-1.jpg"><img src="assets/photo-1.jpg" alt="신랑 신부" loading="lazy"></a>
+      <a class="photo-tile" href="assets/photo-2.jpg"><img src="assets/photo-2.jpg" alt="신랑측 가족" loading="lazy"></a>
+      <a class="photo-tile" href="assets/photo-3.jpg"><img src="assets/photo-3.jpg" alt="신부측 가족" loading="lazy"></a>
+      <a class="photo-tile" href="assets/photo-4.jpg"><img src="assets/photo-4.jpg" alt="친구와 함께" loading="lazy"></a>
+    </div>
+    <div class="photo-grid photo-pair">
+      <a class="photo-tile" href="assets/photo-casual.jpg"><img src="assets/photo-casual.jpg" alt="꽃밭에서 함께 찍은 사진" width="1706" height="1279" loading="lazy"></a>
+      <a class="photo-tile" href="assets/photo-casual-2.jpg"><img src="assets/photo-casual-2.jpg" alt="전통 건물 앞에서 함께 찍은 사진" width="1600" height="1066" loading="lazy"></a>
+    </div>
+  </div>
+  <dialog class="photo-lightbox" id="photo-lightbox" aria-label="사진 크게 보기">
+    <form method="dialog"><button type="submit" autofocus>닫기</button></form>
+  </dialog>
+</section>
+
+<!-- ===== RSVP ===== -->
+<section class="reveal">
+  <div class="divider"><span class="line"></span><span class="dot"></span><span class="line"></span></div>
+  <div class="info-card">
+    <h3>참석 여부 알려주세요</h3>
+    <p style="text-align:center;font-size:15px;color:var(--text-soft);margin-bottom:20px;line-height:1.7;">아래 버튼을 누르면 간단한 폼이 열려요.<br>성함과 인원만 적고 제출하시면 됩니다.</p>
+    <a class="rsvp-btn yes" href="https://docs.google.com/forms/d/e/1FAIpQLSdvhoeB2tvKWSl8SjPdVrAxHuOOc3SHrH7bWZAE5BYDnY0S9w/viewform?usp=publish-editor" target="_blank" rel="noopener"><span>참석 여부 응답하기</span></a>
+    <a class="call-link" href="tel:01044674508">궁금한 게 있으시면 전화하기</a>
+  </div>
+</section>
+
+<!-- ===== 마음 전하기 ===== -->
+<section class="reveal">
+  <div class="divider"><span class="line"></span><span class="dot"></span><span class="line"></span></div>
+  <div class="info-card">
+    <h3>연락처</h3>
+    <div class="account-row">
+      <div>
+        <div class="label">조건희 연락처</div>
+        <div class="value">010-4467-4508</div>
+      </div>
+      <button class="copy-btn" data-copy="01044674508">복사</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 공유 ===== -->
+<section class="share-section reveal">
+  <button class="share-btn" id="shareBtn">공유하기</button>
+</section>
+
+<div class="toast" id="toast">복사되었습니다</div>
+
+<script>
+  (function(){
+    const wedding = new Date('2027-01-23T11:30:00+09:00');
+    const now = new Date();
+    const diff = wedding - now;
+    const days = Math.max(0, Math.ceil(diff / (1000*60*60*24)));
+    document.getElementById('dday-num').textContent = days;
+  })();
+
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  const toast = document.getElementById('toast');
+  let toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(()=>toast.classList.remove('show'),1600);
+  }
+
+  document.querySelectorAll('.copy-btn').forEach(btn=>{
+    btn.addEventListener('click', async ()=>{
+      const text = btn.dataset.copy;
+      try{
+        await navigator.clipboard.writeText(text);
+        showToast('복사되었습니다');
+      }catch(e){
+        const ta = document.createElement('textarea');
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); document.body.removeChild(ta);
+        showToast('복사되었습니다');
+      }
+    });
+  });
+
+  // Kakao init
+  if (window.Kakao) {
+    Kakao.init('45f22199e1db4444b593f38ad4e847c3');
+  }
+
+  document.getElementById('shareBtn').addEventListener('click', ()=>{
+    const url = 'https://chogun92-creator.github.io/krwedding02/no-account/';
+    if (window.Kakao && Kakao.isInitialized()) {
+      Kakao.Share.sendDefault({
+        objectType: 'feed',
+        content: {
+          title: '조건희 · 유가혜 인사드립니다',
+          description: '2027년 1월 23일 토요일 11:30, 수원 마이어스에서 인사드립니다',
+          imageUrl: 'https://chogun92-creator.github.io/krwedding02/assets/og-cover-v2.png',
+          link: {
+            mobileWebUrl: url,
+            webUrl: url,
+          },
+        },
+        buttons: [
+          {
+            title: '피로연 초대장 보기',
+            link: {
+              mobileWebUrl: url,
+              webUrl: url,
+            },
+          },
+        ],
+      });
+    } else if (navigator.share) {
+      navigator.share({title:'조건희 · 유가혜 인사드립니다', url});
+    } else {
+      navigator.clipboard.writeText(url).then(()=>showToast('링크가 복사되었어요. 카톡에 붙여넣기 하세요'));
+    }
+  });
+
+</script>
+<script>
+  (() => {
+    const gallery = document.getElementById('photo-gallery');
+    const dialog = document.getElementById('photo-lightbox');
+    if (typeof dialog.showModal !== 'function') return;
+    const image = new Image();
+    let trigger;
+    gallery.addEventListener('click', event => {
+      const tile = event.target.closest('a.photo-tile');
+      if (!tile || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      const thumb = tile.querySelector('img');
+      dialog.showModal();
+      event.preventDefault();
+      trigger = tile;
+      image.alt = thumb.alt;
+      image.src = thumb.currentSrc || thumb.src;
+      if (!image.parentNode) dialog.append(image);
+    });
+    dialog.addEventListener('click', event => {
+      if (event.target !== dialog) return;
+      const rect = dialog.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+    });
+    dialog.addEventListener('close', () => { if (trigger) trigger.focus({preventScroll:true}); });
+  })();
+</script>
+</body>
+</html>
